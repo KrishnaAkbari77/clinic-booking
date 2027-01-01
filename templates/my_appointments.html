@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+  {% for item in items %}
+    <p>{{ item.slot }}: {{ item.get_status_display }}</p>
+    {% if item.status == "booked" %}
+      <form method="post" action="{% url 'cancel' item.id %}">
+        {% csrf_token %}
+        <button>Cancel</button>
+      </form>
+    {% endif %}
+  {% empty %}
+    <p>No bookings.</p>
+  {% endfor %}
+{% endblock %}

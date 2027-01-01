@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+  {% for slot in slots %}
+    <form method="post" action="{% url 'book' slot.id %}">
+      {% csrf_token %}
+      {{ slot }} <button>Book</button>
+    </form>
+  {% empty %}
+    <p>No free slots.</p>
+  {% endfor %}
+{% endblock %}

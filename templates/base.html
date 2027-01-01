@@ -1,0 +1,14 @@
+<h2>City Clinic</h2>
+{% if user.is_authenticated %}
+  <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button>Sign out {{ user.username }}</button>
+  </form>
+{% endif %}
+
+<a href="{% url 'slot_list' %}">Free slots</a>
+<a href="{% url 'my_appointments' %}">My bookings</a>
+<a href="{% url 'doctor_today' %}">Doctor's list</a>
+{% for message in messages %}<p>{{ message }}</p>{% endfor %}
+
+{% block content %}{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+  {% for doctor in doctors %}
+    <p>{{ doctor }} ({{ doctor.specialization }})</p>
+  {% empty %}
+    <p>No doctors yet.</p>
+  {% endfor %}
+{% endblock %}
